@@ -35,7 +35,6 @@ use warnings;
 
 package Log::Fine::Levels::Syslog;
 
-use AutoLoader;
 use Carp;
 use Exporter;
 use POSIX qw( strftime );
@@ -44,7 +43,7 @@ use base qw/ Log::Fine::Levels Exporter /;
 
 our $VERSION = $Log::Fine::Levels::VERSION;
 
-# Necessary for AutoLoader
+# Necessary for AUTOLOAD
 our $AUTOLOAD;
 
 =head2 Log Levels
