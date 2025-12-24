@@ -2,7 +2,7 @@
 
 use Test::More tests => 21;
 
-use Log::Fine qw( :macros :masks );
+use Log::Fine;
 use Log::Fine::Levels;
 
 {
