@@ -177,15 +177,15 @@ sub format
 
         # Level & message are variable values
         $tmpl =~ s/%%LEVEL%%/$v2l/ig;
-        $tmpl =~ s/%%MSG%%/$msg/ig;
+        my @parts = split /%%MSG%%/i, $tmpl, -1;
 
         # Fill in placeholders
         foreach my $holder (keys %$holders) {
                 my $value = &{ $holders->{$holder} }($skip);
-                $tmpl =~ s/%%${holder}%%/$value/ig;
+                s/%%${holder}%%/$value/ig for @parts;
         }
 
-        return $tmpl;
+        return @parts == 1 ? $parts[0] : join($msg, @parts);
 
 }          # format()
 
@@ -257,7 +257,7 @@ sub _groupName
                 return $self->{_groupName};
         } elsif ($self->{use_effective_id}) {
                 if ($^O =~ /MSWin32/) {
-                        $self->{_groupname} =
+                        $self->{_groupName} =
                               (defined $ENV{EGID})
                             ? (split(" ", $ENV{EGID}))[0]
                             : 0;
@@ -272,7 +272,7 @@ sub _groupName
                             ? (split(" ", $ENV{GID}))[0]
                             : 0;
                 } else {
-                        $self->{_groupname} = getgrgid((split(" ", $())[0])
+                        $self->{_groupName} = getgrgid((split(" ", $())[0])
                             || "nogroup";
                 }
         }

@@ -44,6 +44,7 @@ t/15-handle-email.t
 t/16-handle-email-smtp.t
 t/17-handle-file-windows.t
 t/18-handle-null.t
+t/19-formatter-template-regression.t
 t/boilerplate.t
 t/pod-coverage.t
 t/pod.t
